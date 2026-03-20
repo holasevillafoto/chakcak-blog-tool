@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>찰칵세비야 블로그 운영 툴</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0e0e;
+  --bg2: #161616;
+  --bg3: #1e1e1e;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0ede8;
+  --text2: #a09c96;
+  --text3: #6b6762;
+  --accent: #e8b86d;
+  --accent2: #c9914a;
+  --teal: #4dbfa0;
+  --teal-bg: rgba(77,191,160,0.1);
+  --purple: #9b87f5;
+  --purple-bg: rgba(155,135,245,0.1);
+  --pink: #f587b8;
+  --pink-bg: rgba(245,135,184,0.1);
+  --coral: #f5886a;
+  --coral-bg: rgba(245,136,106,0.1);
+  --amber: #f5c26a;
+  --amber-bg: rgba(245,194,106,0.1);
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  background: rgba(14,14,14,0.95);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark {
+  width: 28px; height: 28px; border-radius: 7px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #0e0e0e; font-weight: 700;
+}
+.logo-text { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -.02em; }
+.logo-sub { font-size: 11px; color: var(--text3); margin-left: 4px; }
+.store-link {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 20px;
+  background: var(--teal-bg); border: 1px solid rgba(77,191,160,0.25);
+  color: var(--teal); font-size: 12px; font-weight: 500;
+  text-decoration: none; transition: all .2s;
+}
+.store-link:hover { background: rgba(77,191,160,0.18); }
+.store-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+
+/* LAYOUT */
+.container { max-width: 900px; margin: 0 auto; padding: 32px 24px 80px; }
+
+/* NAV TABS */
+.nav { display: flex; gap: 4px; margin-bottom: 28px; flex-wrap: wrap; }
+.nav-btn {
+  padding: 7px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text2); cursor: pointer; transition: all .2s;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.nav-btn:hover { border-color: var(--border2); color: var(--text); }
+.nav-btn.on { background: var(--accent); color: #0e0e0e; border-color: var(--accent); }
+
+/* PANEL */
+.panel { display: none; }
+.panel.on { display: block; }
+
+/* SECTION TITLE */
+.sec-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--text); margin-bottom: 6px; letter-spacing: -.02em;
+}
+.sec-desc { font-size: 13px; color: var(--text2); margin-bottom: 20px; }
+
+/* CARDS */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.card-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg3);
+}
+.badge {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.card-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.card-body { padding: 14px 16px; }
+
+/* FORM */
+.field { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.field:last-of-type { margin-bottom: 0; }
+.field-key {
+  font-size: 12px; color: var(--text3); min-width: 70px;
+  padding-top: 10px; flex-shrink: 0;
+}
+.field-input {
+  flex: 1; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; font-size: 13px; color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  resize: none; line-height: 1.5; transition: border-color .2s;
+}
+.field-input:focus { outline: none; border-color: var(--accent2); }
+.field-input::placeholder { color: var(--text3); }
+
+/* OUTPUT */
+.out-wrap { margin-top: 14px; }
+.out-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+.out-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 13px; color: var(--text2);
+  line-height: 1.85; white-space: pre-wrap;
+  word-break: break-all; min-height: 60px;
+}
+.out-box .ph { color: var(--text3); font-style: italic; }
+.out-box strong { color: var(--accent); font-weight: 500; }
+
+/* BUTTONS */
+.btn-row { display: flex; gap: 8px; margin-top: 10px; }
+.btn {
+  padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 500;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text2); cursor: pointer; transition: all .2s;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.btn:hover { border-color: var(--border2); color: var(--text); }
+.btn.primary {
+  background: var(--accent); color: #0e0e0e;
+  border-color: var(--accent);
+}
+.btn.primary:hover { background: var(--accent2); border-color: var(--accent2); }
+
+/* TIP */
+.tip {
+  font-size: 12px; color: var(--text3);
+  padding: 8px 12px; margin-top: 10px;
+  border-left: 2px solid var(--border2);
+  line-height: 1.6;
+}
+
+/* KEYWORD TABLE */
+.kw-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kw-table th {
+  text-align: left; padding: 8px 12px;
+  color: var(--text3); font-weight: 500;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.kw-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.kw-table tr:last-child td { border-bottom: none; }
+.kw-table td:first-child { color: var(--text); font-weight: 500; }
+.kw-table td:last-child { color: var(--text2); font-size: 12px; }
+.lv {
+  display: inline-block; padding: 2px 9px;
+  border-radius: 10px; font-size: 11px; font-weight: 500;
+}
+.lv-h { background: var(--coral-bg); color: var(--coral); }
+.lv-m { background: var(--amber-bg); color: var(--amber); }
+.lv-l { background: var(--teal-bg); color: var(--teal); }
+.lv-b { background: var(--purple-bg); color: var(--purple); }
+
+/* CHECKLIST */
+.chk-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid var(--border);
+}
+.chk-row:last-child { border-bottom: none; }
+.chk {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1px solid var(--border2);
+  background: var(--bg); flex-shrink: 0;
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: center; margin-top: 2px; transition: all .15s;
+}
+.chk.done { background: var(--accent); border-color: var(--accent); }
+.chk.done::after {
+  content: ''; display: block;
+  width: 5px; height: 8px;
+  border: 2px solid #0e0e0e;
+  border-top: none; border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+}
+.chk-label { font-size: 13px; color: var(--text); line-height: 1.5; }
+.chk-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.prog-bar {
+  height: 4px; border-radius: 2px;
+  background: var(--border); margin: 14px 0 6px; overflow: hidden;
+}
+.prog-fill { height: 100%; border-radius: 2px; background: var(--accent); transition: width .3s; }
+.prog-label { font-size: 12px; color: var(--text3); }
+
+/* TAG CLOUD */
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  padding: 4px 11px; border-radius: 14px; font-size: 12px;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text2);
+}
+
+/* GRID 2COL */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* PILL BADGE COLORS */
+.b-teal { background: var(--teal-bg); color: var(--teal); }
+.b-purple { background: var(--purple-bg); color: var(--purple); }
+.b-pink { background: var(--pink-bg); color: var(--pink); }
+.b-coral { background: var(--coral-bg); color: var(--coral); }
+.b-amber { background: var(--amber-bg); color: var(--amber); }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+/* COPY BTN FLASH */
+@keyframes flash { 0%,100%{opacity:1} 50%{opacity:.6} }
+.flash { animation: flash .4s; }
+
+/* CALENDAR */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-head { font-size: 11px; color: var(--text3); text-align: center; padding: 4px; }
+.cal-cell {
+  border-radius: 8px; padding: 7px 4px;
+  text-align: center; font-size: 11px; color: var(--text2);
+  border: 1px solid var(--border); min-height: 44px;
+  display: flex; flex-direction: column; justify-content: center; gap: 3px;
+}
+.cal-type { font-size: 10px; font-weight: 500; }
+.ct-a { color: var(--purple); }
+.ct-b { color: var(--teal); }
+.ct-c { color: var(--amber); }
+.ct-d { color: var(--coral); }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-mark">찰</div>
+    <span class="logo-text">찰칵세비야 블로그 툴</span>
+    <span class="logo-sub">Chakcak Sevilla</span>
+  </div>
+  <a class="store-link" href="https://smartstore.naver.com/holasevilla/products/10579285241" target="_blank">
+    <div class="store-dot"></div>
+    네이버 스마트스토어 예약
+  </a>
+</header>
+
+<div class="container">
+
+  <nav class="nav">
+    <button class="nav-btn on" onclick="sw('strategy',this)">전략 개요</button>
+    <button class="nav-btn" onclick="sw('seo',this)">SEO 키워드</button>
+    <button class="nav-btn" onclick="sw('template',this)">포스팅 템플릿</button>
+    <button class="nav-btn" onclick="sw('calendar',this)">발행 캘린더</button>
+    <button class="nav-btn" onclick="sw('checklist',this)">발행 체크리스트</button>
+    <button class="nav-btn" onclick="sw('tags',this)">태그 모음</button>
+  </nav>
+
+  <!-- ===== 전략 개요 ===== -->
+  <div id="p-strategy" class="panel on">
+    <div class="sec-title">찰칵세비야 블로그 전략</div>
+    <div class="sec-desc">네이버 블로그 기반 · 스마트스토어 예약 연동 운영 전략</div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><div class="badge b-teal">목표</div><div class="card-title">3개월 KPI</div></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--text2);">월 블로그 방문자</span>
+              <span style="font-size:15px;font-weight:700;color:var(--accent);">500+</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--text2);">포스팅 주기</span>
+              <span style="font-size:15px;font-weight:700;color:var(--accent);">주 2회</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--text2);">핵심 키워드 순위</span>
+              <span style="font-size:15px;font-weight:700;color:var(--accent);">TOP 3</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--text2);">블로그 유입 문의</span>
+              <span style="font-size:15px;font-weight:700;color:var(--accent);">월 5건+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="badge b-purple">장소</div><div class="card-title">찰칵세비야 촬영 장소</div></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="padding:8px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);">
+            <div style="font-size:13px;font-weight:500;color:var(--text);">스페인 광장</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px;">Plaza de España — 웅장한 아치·운하·타일</div>
+          </div>
+          <div style="padding:8px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);">
+            <div style="font-size:13px;font-weight:500;color:var(--text);">세비야 대성당 & 구시가지</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px;">중세 감성 골목 · 오렌지 나무 광장</div>
+          </div>
+          <div style="padding:8px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);">
+            <div style="font-size:13px;font-weight:500;color:var(--text);">과달키비르 강변 석양</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px;">골든아워 · 트리아나 다리 실루엣</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-head"><div class="badge b-amber">타겟</div><div class="card-title">타겟별 콘텐츠 방향</div></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <span style="font-size:12px;min-width:80px;color:var(--pink);font-weight:500;">허니문·커플</span>
+          <span style="font-size:12px;color:var(--text2);">세비야 웨딩스냅 추천 장소 · 신혼여행 스냅 비용 총정리 · 커플 결과물 후기</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <span style="font-size:12px;min-width:80px;color:var(--purple);font-weight:500;">졸업·우정</span>
+          <span style="font-size:12px;color:var(--text2);">유럽 졸업여행 스냅 가이드 · 친구들과 세비야 우정스냅 후기 · 그룹 촬영 예시</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <span style="font-size:12px;min-width:80px;color:var(--teal);font-weight:500;">배낭·솔로</span>
+          <span style="font-size:12px;color:var(--text2);">스페인 배낭여행 혼자 스냅 · 세비야 여행 인생샷 찍는 법 · 저예산 패키지</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <span style="font-size:12px;min-width:80px;color:var(--amber);font-weight:500;">가족 여행</span>
+          <span style="font-size:12px;color:var(--text2);">아이와 세비야 가족사진 · 부모님 모시고 유럽 여행 스냅 · 가족 촬영 포인트</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-head"><div class="badge b-coral">시너지</div><div class="card-title">Comma Family 연계 전략</div></div>
+      <div class="card-body" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span style="padding:5px 12px;border-radius:14px;font-size:12px;background:var(--teal-bg);color:var(--teal);border:1px solid rgba(77,191,160,0.2);">안녕세비야 숙박 + 스냅 패키지 포스팅</span>
+        <span style="padding:5px 12px;border-radius:14px;font-size:12px;background:var(--amber-bg);color:var(--amber);border:1px solid rgba(245,194,106,0.2);">꼬꼬닥 식사 후 스냅 코스 추천</span>
+        <span style="padding:5px 12px;border-radius:14px;font-size:12px;background:var(--purple-bg);color:var(--purple);border:1px solid rgba(155,135,245,0.2);">블로그 간 교차 내부 링크</span>
+        <span style="padding:5px 12px;border-radius:14px;font-size:12px;background:var(--coral-bg);color:var(--coral);border:1px solid rgba(245,136,106,0.2);">안녕프라하 연계 유럽 스냅 시리즈</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SEO ===== -->
+  <div id="p-seo" class="panel">
+    <div class="sec-title">SEO 키워드 전략</div>
+    <div class="sec-desc">저경쟁 키워드부터 공략 → 3개월 후 고경쟁 확장</div>
+
+    <div class="card">
+      <div class="card-head"><div class="badge b-coral">핵심</div><div class="card-title">키워드 공략 순서</div></div>
+      <div class="card-body">
+        <table class="kw-table">
+          <tr><th>키워드</th><th>경쟁도</th><th>전략</th></tr>
+          <tr><td>세비야 커플사진</td><td><span class="lv lv-l">낮음</span></td><td>지금 바로 — 1~2주 내 상위 가능</td></tr>
+          <tr><td>스페인광장 스냅</td><td><span class="lv lv-l">낮음</span></td><td>장소 특화 — 빠른 상위 노출</td></tr>
+          <tr><td>세비야 석양 사진</td><td><span class="lv lv-l">낮음</span></td><td>구체 키워드 — 전환율 높음</td></tr>
+          <tr><td>세비야 웨딩스냅</td><td><span class="lv lv-m">중간</span></td><td>허니문 시즌 2개월 전 집중 발행</td></tr>
+          <tr><td>유럽 졸업여행 스냅</td><td><span class="lv lv-m">중간</span></td><td>2~4월 시즌 타겟</td></tr>
+          <tr><td>세비야 스냅사진</td><td><span class="lv lv-h">높음</span></td><td>3개월 후 — 기반 쌓인 뒤 공략</td></tr>
+          <tr><td>찰칵세비야</td><td><span class="lv lv-b">브랜드</span></td><td>모든 포스팅 제목·본문 필수 삽입</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="badge b-teal">롱테일</div><div class="card-title">롱테일 키워드 — 전환율 높은 구체 검색어</div></div>
+      <div class="card-body">
+        <div class="tag-cloud">
+          <span class="tag">세비야 스냅 가격</span>
+          <span class="tag">세비야 스냅 비용 얼마</span>
+          <span class="tag">세비야 여행 사진작가 추천</span>
+          <span class="tag">스페인광장 포토존</span>
+          <span class="tag">세비야 대성당 스냅</span>
+          <span class="tag">과달키비르 강변 석양 사진</span>
+          <span class="tag">세비야 구시가지 사진 찍기</span>
+          <span class="tag">세비야 한인 스냅</span>
+          <span class="tag">세비야 스냅 예약 방법</span>
+          <span class="tag">스페인 신혼여행 스냅</span>
+        </div>
+        <div class="tip">롱테일 키워드는 검색량은 적지만 "예약 직전" 단계 사용자가 검색 → 전환율 일반 키워드 대비 3~5배 높음.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="badge b-purple">제목</div><div class="card-title">네이버 제목 공식</div></div>
+      <div class="card-body">
+        <div style="background:var(--bg3);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--text);line-height:2;">
+          <span style="color:var(--accent);">[세비야 스냅]</span> + <span style="color:var(--teal);">장소·대상</span> + <span style="color:var(--purple);">액션동사</span> + <span style="color:var(--amber);">숫자</span> + <span style="color:var(--text3);">(feat. 찰칵세비야)</span>
+        </div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:12px;color:var(--text2);">✓ [세비야 스냅] 스페인광장 인생샷 포인트 BEST 5 (feat. 찰칵세비야)</div>
+          <div style="font-size:12px;color:var(--text2);">✓ [세비야 웨딩스냅] 허니문 커플이 선택한 촬영 명소 TOP 3</div>
+          <div style="font-size:12px;color:var(--text2);">✓ [세비야 스냅 후기] 신혼여행 커플 강변 석양 촬영 결과물 공개</div>
+          <div style="font-size:12px;color:var(--text2);">✓ [유럽 졸업여행 스냅] 세비야 우정스냅 완벽 가이드 2025</div>
+        </div>
+        <div class="tip">제목 30자 이내 유지 · 대괄호 [세비야 스냅] 고정 · 숫자 포함 시 클릭률 20~30% 향상</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 템플릿 ===== -->
+  <div id="p-template" class="panel">
+    <div class="sec-title">포스팅 템플릿</div>
+    <div class="sec-desc">빈칸을 채우면 제목·본문·CTA·태그가 자동 완성됩니다</div>
+
+    <div class="nav" style="margin-bottom:20px;">
+      <button class="nav-btn on" onclick="swT('ta',this)">A. 장소 가이드</button>
+      <button class="nav-btn" onclick="swT('tb',this)">B. 고객 후기</button>
+      <button class="nav-btn" onclick="swT('tc',this)">C. 시즌 기획</button>
+      <button class="nav-btn" onclick="swT('td',this)">D. 촬영 팁</button>
+    </div>
+
+    <!-- A -->
+    <div id="p-ta" class="panel on">
+      <div class="card">
+        <div class="card-head"><div class="badge b-purple">1</div><div class="card-title">제목 생성</div></div>
+        <div class="card-body">
+          <div class="field"><div class="field-key">장소명</div><input class="field-input" id="a-place" placeholder="예) 스페인 광장" oninput="renderA()"></div>
+          <div class="field"><div class="field-key">핵심 키워드</div><input class="field-input" id="a-kw" placeholder="예) 인생샷, 커플스냅, 우정스냅" oninput="renderA()"></div>
+          <div class="out-wrap">
+            <div class="out-label">생성된 제목</div>
+            <div class="out-box" id="a-title-out"><span class="ph">장소명과 키워드를 입력하면 제목이 완성됩니다.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="badge b-teal">2</div><div class="card-title">본문 생성</div></div>
+        <div class="card-body">
+          <div class="field"><div class="field-key">분위기</div><input class="field-input" id="a-mood" placeholder="예) 웅장한, 로맨틱한, 감성적인" oninput="renderA()"></div>
+          <div class="field"><div class="field-key">촬영 시간</div><input class="field-input" id="a-time" placeholder="예) 오전 9시 이전, 일몰 30분 전" oninput="renderA()"></div>
+          <div class="field"><div class="field-key">포토포인트</div><input class="field-input" id="a-point" placeholder="예) 아치 아래, 운하 다리 위" oninput="renderA()"></div>
+          <div class="field"><div class="field-key">현장 팁</div><input class="field-input" id="a-tip" placeholder="예) 주말 오전 인파 많아 평일 추천" oninput="renderA()"></div>
+          <div class="out-wrap">
+            <div class="out-label">생성된 본문</div>
+            <div class="out-box" id="a-body-out"><span class="ph">위 항목을 채우면 본문이 자동 완성됩니다.</span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" onclick="copyAB(this)">전체 복사 ↗</button>
+            <button class="btn" onclick="resetF(['a-place','a-kw','a-mood','a-time','a-point','a-tip'],renderA)">초기화</button>
+          </div>
+          <div class="tip">사진 10~15장 삽입. 첫 사진이 썸네일 — 가장 밝고 선명한 컷을 맨 앞에 배치.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div id="p-tb" class="panel">
+      <div class="card">
+        <div class="card-head"><div class="badge b-pink">후기</div><div class="card-title">고객 후기 포스팅</div></div>
+        <div class="card-body">
+          <div class="field"><div class="field-key">고객 유형</div><input class="field-input" id="b-type" placeholder="예) 신혼여행 커플, 졸업여행 친구 4명" oninput="renderB()"></div>
+          <div class="field"><div class="field-key">촬영 장소</div><input class="field-input" id="b-place" placeholder="예) 스페인 광장 + 강변 석양" oninput="renderB()"></div>
+          <div class="field"><div class="field-key">특별한 순간</div><input class="field-input" id="b-moment" placeholder="예) 황금빛 석양, 비 온 뒤 반사광" oninput="renderB()"></div>
+          <div class="out-wrap">
+            <div class="out-label">생성된 포스팅</div>
+            <div class="out-box" id="b-out"><span class="ph">고객 정보를 입력하면 포스팅이 완성됩니다.</span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" onclick="copyId('b-out',this)">복사 ↗</button>
+            <button class="btn" onclick="resetF(['b-type','b-place','b-moment'],renderB)">초기화</button>
+          </div>
+          <div class="tip">고객 이름은 이니셜 처리. 후기 인용 시 게시 동의 필수. 결과물 사진 10장 이상 삽입.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div id="p-tc" class="panel">
+      <div class="card">
+        <div class="card-head"><div class="badge b-amber">시즌</div><div class="card-title">시즌 기획 포스팅</div></div>
+        <div class="card-body">
+          <div class="field"><div class="field-key">시즌·이벤트</div><input class="field-input" id="c-season" placeholder="예) 허니문, 졸업여행, 크리스마스" oninput="renderC()"></div>
+          <div class="field"><div class="field-key">타겟</div><input class="field-input" id="c-target" placeholder="예) 신혼여행 커플, 졸업생" oninput="renderC()"></div>
+          <div class="field"><div class="field-key">특별 혜택</div><input class="field-input" id="c-benefit" placeholder="예) 얼리버드 할인, 안녕세비야 패키지" oninput="renderC()"></div>
+          <div class="out-wrap">
+            <div class="out-label">생성된 포스팅</div>
+            <div class="out-box" id="c-out"><span class="ph">시즌과 타겟을 입력하면 포스팅이 완성됩니다.</span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" onclick="copyId('c-out',this)">복사 ↗</button>
+            <button class="btn" onclick="resetF(['c-season','c-target','c-benefit'],renderC)">초기화</button>
+          </div>
+          <div class="tip">시즌 포스팅은 해당 시즌 6~8주 전 발행 — 네이버 인덱싱 시간 확보.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D -->
+    <div id="p-td" class="panel">
+      <div class="card">
+        <div class="card-head"><div class="badge b-coral">팁</div><div class="card-title">촬영 팁 포스팅</div></div>
+        <div class="card-body">
+          <div class="field"><div class="field-key">팁 주제</div><input class="field-input" id="d-topic" placeholder="예) 세비야 스냅 복장, 우기 촬영 팁" oninput="renderD()"></div>
+          <div class="field"><div class="field-key">팁 3가지</div><textarea class="field-input" id="d-tips" rows="3" placeholder="예)&#10;1. 밝은 단색 옷이 배경과 잘 어울림&#10;2. 편한 신발 필수 — 구시가지 돌길&#10;3. 오전 일찍 출발하면 인파 없음" oninput="renderD()"></textarea></div>
+          <div class="out-wrap">
+            <div class="out-label">생성된 포스팅</div>
+            <div class="out-box" id="d-out"><span class="ph">팁 주제와 내용을 입력하면 포스팅이 완성됩니다.</span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" onclick="copyId('d-out',this)">복사 ↗</button>
+            <button class="btn" onclick="resetF(['d-topic','d-tips'],renderD)">초기화</button>
+          </div>
+          <div class="tip">"세비야 스냅 복장", "세비야 스냅 준비물" 등 롱테일 키워드 유입에 효과적.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 캘린더 ===== -->
+  <div id="p-calendar" class="panel">
+    <div class="sec-title">월간 발행 캘린더</div>
+    <div class="sec-desc">주 2회(월·금) 기준 한 달 발행 플랜</div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="cal">
+          <div class="cal-head">월</div><div class="cal-head">화</div><div class="cal-head">수</div>
+          <div class="cal-head">목</div><div class="cal-head">금</div><div class="cal-head">토</div><div class="cal-head">일</div>
+
+          <div class="cal-cell" style="background:var(--purple-bg);border-color:rgba(155,135,245,0.2);">
+            <div class="cal-type ct-a">A형</div><div style="font-size:10px;color:var(--text3);">장소 가이드</div></div>
+          <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div>
+          <div class="cal-cell" style="background:var(--teal-bg);border-color:rgba(77,191,160,0.2);">
+            <div class="cal-type ct-b">B형</div><div style="font-size:10px;color:var(--text3);">고객 후기</div></div>
+          <div class="cal-cell"></div><div class="cal-cell"></div>
+
+          <div class="cal-cell" style="background:var(--coral-bg);border-color:rgba(245,136,106,0.2);">
+            <div class="cal-type ct-d">D형</div><div style="font-size:10px;color:var(--text3);">촬영 팁</div></div>
+          <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div>
+          <div class="cal-cell" style="background:var(--teal-bg);border-color:rgba(77,191,160,0.2);">
+            <div class="cal-type ct-b">B형</div><div style="font-size:10px;color:var(--text3);">고객 후기</div></div>
+          <div class="cal-cell"></div><div class="cal-cell"></div>
+
+          <div class="cal-cell" style="background:var(--purple-bg);border-color:rgba(155,135,245,0.2);">
+            <div class="cal-type ct-a">A형</div><div style="font-size:10px;color:var(--text3);">장소 가이드</div></div>
+          <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div>
+          <div class="cal-cell" style="background:var(--amber-bg);border-color:rgba(245,194,106,0.2);">
+            <div class="cal-type ct-c">C형</div><div style="font-size:10px;color:var(--text3);">시즌 기획</div></div>
+          <div class="cal-cell"></div><div class="cal-cell"></div>
+
+          <div class="cal-cell" style="background:var(--purple-bg);border-color:rgba(155,135,245,0.2);">
+            <div class="cal-type ct-a">A형</div><div style="font-size:10px;color:var(--text3);">장소 가이드</div></div>
+          <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div>
+          <div class="cal-cell" style="background:var(--teal-bg);border-color:rgba(77,191,160,0.2);">
+            <div class="cal-type ct-b">B형</div><div style="font-size:10px;color:var(--text3);">고객 후기</div></div>
+          <div class="cal-cell"></div><div class="cal-cell"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:var(--purple);">■ A형 장소 가이드</span>
+          <span style="font-size:12px;color:var(--teal);">■ B형 고객 후기</span>
+          <span style="font-size:12px;color:var(--amber);">■ C형 시즌 기획</span>
+          <span style="font-size:12px;color:var(--coral);">■ D형 촬영 팁</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 체크리스트 ===== -->
+  <div id="p-checklist" class="panel">
+    <div class="sec-title">발행 전 SEO 체크리스트</div>
+    <div class="sec-desc">포스팅 올리기 전 매번 확인하세요</div>
+    <div class="card">
+      <div class="card-body">
+        <div id="chklist"></div>
+        <div class="prog-bar"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+        <div class="prog-label" id="prog-lbl">0 / 10 완료</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 태그 ===== -->
+  <div id="p-tags" class="panel">
+    <div class="sec-title">태그 모음</div>
+    <div class="sec-desc">공통 태그 + 타겟별 추가 태그 (최대 30개)</div>
+
+    <div class="card">
+      <div class="card-head"><div class="badge b-teal">공통</div><div class="card-title">공통 태그 20개 — 모든 포스팅 사용</div></div>
+      <div class="card-body">
+        <div class="tag-cloud" id="common-tags"></div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn primary" onclick="copyTags('common-tags',this)">공통 태그 복사 ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="badge b-pink">허니문·커플</div><div class="card-title">추가 태그</div></div>
+      <div class="card-body">
+        <div class="tag-cloud">
+          <span class="tag">#허니문여행</span><span class="tag">#신혼여행유럽</span><span class="tag">#커플여행</span>
+          <span class="tag">#유럽허니문</span><span class="tag">#세비야커플</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="badge b-purple">졸업·우정</div><div class="card-title">추가 태그</div></div>
+      <div class="card-body">
+        <div class="tag-cloud">
+          <span class="tag">#졸업여행유럽</span><span class="tag">#우정스냅</span><span class="tag">#친구여행</span>
+          <span class="tag">#졸업기념사진</span><span class="tag">#대학교졸업여행</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="badge b-amber">가족·배낭</div><div class="card-title">추가 태그</div></div>
+      <div class="card-body">
+        <div class="tag-cloud">
+          <span class="tag">#가족여행스냅</span><span class="tag">#가족사진유럽</span>
+          <span class="tag">#배낭여행스냅</span><span class="tag">#혼자여행스냅</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STORE = 'https://smartstore.naver.com/holasevilla/products/10579285241';
+const INSTA = '@chakcak_sevilla';
+const COMMON_TAGS = ['#세비야스냅','#찰칵세비야','#스페인광장스냅','#세비야대성당','#세비야석양','#과달키비르강변','#세비야구시가지','#세비야여행','#스페인여행','#유럽여행','#세비야사진','#유럽스냅','#세비야커플사진','#세비야인생샷','#안녕세비야','#세비야한인민박','#유럽여행스냅','#세비야포토스팟','#스페인스냅','#세비야촬영명소'];
+const CTA = `\n\n📸 세비야 스냅 예약\n👉 네이버 스마트스토어: ${STORE}\n📩 인스타그램 DM: ${INSTA}\n\n${COMMON_TAGS.join(' ')}`;
+
+const CHECKS = [
+  {l:'제목에 메인 키워드 포함',s:'[세비야 스냅] 또는 장소 키워드 첫 번째 위치'},
+  {l:'제목 30자 이내',s:'네이버 검색 결과 잘림 방지'},
+  {l:'첫 문단에 메인 키워드 1회',s:'네이버 미리보기 구간 최적화'},
+  {l:'본문 1,500자 이상',s:'권장 2,000~3,000자'},
+  {l:'소제목(굵은 글씨) 3개 이상',s:'서브 키워드 포함 소제목 구성'},
+  {l:'사진 10장 이상 + 각 설명 1줄',s:'이미지 ALT 역할 텍스트'},
+  {l:'이미지 파일명 영문 키워드',s:'sevilla-snap-plaza.jpg 형식'},
+  {l:'태그 20개 이상 입력',s:'공통 태그 + 타겟별 추가 태그'},
+  {l:'내부 링크 2개 이상',s:'관련 포스팅 또는 안녕세비야 연결'},
+  {l:'스마트스토어 CTA 포함',s:'본문 마지막 예약 링크 삽입'},
+];
+
+(function initChecks(){
+  const el = document.getElementById('chklist');
+  CHECKS.forEach((c,i)=>{
+    el.innerHTML += `<div class="chk-row"><div class="chk" id="chk${i}" onclick="toggleChk(${i})"></div><div><div class="chk-label">${c.l}</div><div class="chk-sub">${c.s}</div></div></div>`;
+  });
+})();
+
+(function initTags(){
+  const el = document.getElementById('common-tags');
+  COMMON_TAGS.forEach(t=>{ el.innerHTML += `<span class="tag">${t}</span>`; });
+})();
+
+let doneCount = 0;
+function toggleChk(i){
+  const el = document.getElementById('chk'+i);
+  const was = el.classList.contains('done');
+  el.classList.toggle('done');
+  doneCount += was ? -1 : 1;
+  const pct = Math.round(doneCount/CHECKS.length*100);
+  document.getElementById('prog').style.width = pct+'%';
+  document.getElementById('prog-lbl').textContent = doneCount+' / '+CHECKS.length+' 완료';
+}
+
+function v(id){ return document.getElementById(id).value.trim(); }
+function ph(val,fb){ return val||`<span class="ph">[${fb}]</span>`; }
+function pt(val,fb){ return val||`[${fb}]`; }
+
+function renderA(){
+  const place=v('a-place'),kw=v('a-kw'),mood=v('a-mood'),time=v('a-time'),point=v('a-point'),tip=v('a-tip');
+  document.getElementById('a-title-out').innerHTML=`[세비야 스냅] ${ph(place,'장소명')} ${ph(kw,'키워드')} — 찰칵세비야 촬영 가이드`;
+  document.getElementById('a-body-out').innerHTML=`세비야 여행에서 꼭 방문해야 할 스냅 명소, ${ph(place,'장소명')}을 소개합니다.\n${ph(mood,'분위기')} 분위기로 어떤 콘셉트의 사진에도 잘 어울리는 곳으로, 찰칵세비야가 즐겨 찾는 포인트 중 하나입니다.\n\n베스트 촬영 시간: ${ph(time,'시간대')}\n추천 포토포인트: ${ph(point,'포인트')}\n현장 팁: ${ph(tip,'팁')}\n\n실제 촬영 결과물을 아래에서 확인해보세요 :)${CTA}`;
+}
+function renderB(){
+  const type=v('b-type'),place=v('b-place'),moment=v('b-moment');
+  document.getElementById('b-out').innerHTML=`[세비야 스냅 후기] ${ph(type,'고객 유형')} — ${ph(place,'촬영 장소')} 촬영 결과물 공개\n\n이번에 소개해드릴 분은 ${ph(type,'고객 유형')}입니다.\n${ph(place,'촬영 장소')}에서 진행한 촬영, ${ph(moment,'특별한 순간')} 덕분에 정말 특별한 결과물이 나왔어요.\n\n✉️ 고객 후기:\n"[후기 내용 직접 입력]"\n\n실제 촬영 결과물을 아래에서 확인해보세요 :)${CTA}`;
+}
+function renderC(){
+  const season=v('c-season'),target=v('c-target'),benefit=v('c-benefit');
+  document.getElementById('c-out').innerHTML=`[세비야 스냅] ${ph(season,'시즌')} 특집 — ${ph(target,'타겟')}을 위한 세비야 스냅 추천\n\n${ph(season,'시즌')} 시즌이 다가왔습니다!\n${ph(target,'타겟')}분들께 세비야 스냅을 강력 추천드리는 이유를 소개해드릴게요.\n\n스페인 광장의 웅장한 배경, 대성당 구시가지 골목의 감성, 과달키비르 강변 황금빛 석양까지 — 세비야는 ${ph(season,'시즌')} 스냅의 최적지입니다.\n${benefit?`\n✨ 특별 혜택: ${benefit}`:''}${CTA}`;
+}
+function renderD(){
+  const topic=v('d-topic'),tips=v('d-tips');
+  const lines=tips?tips.split('\n').filter(t=>t.trim()).map(t=>`• ${t.replace(/^\d+\.\s*/,'')}`).join('\n'):`<span class="ph">[팁 3가지 입력]</span>`;
+  document.getElementById('d-out').innerHTML=`[세비야 스냅 팁] ${ph(topic,'팁 주제')} — 찰칵세비야가 알려드립니다\n\n세비야 스냅을 더 잘 즐기기 위한 현지 노하우를 공유합니다.\n\n${lines}${CTA}`;
+}
+function resetF(ids,fn){ ids.forEach(id=>document.getElementById(id).value=''); fn(); }
+
+function getText(id){ return document.getElementById(id).innerText; }
+function copyId(id,btn){
+  navigator.clipboard.writeText(getText(id).trim()).then(()=>{ btn.textContent='복사 완료!'; setTimeout(()=>btn.textContent='복사 ↗',1500); });
+}
+function copyAB(btn){
+  const t=getText('a-title-out')+'\n\n'+getText('a-body-out');
+  navigator.clipboard.writeText(t.trim()).then(()=>{ btn.textContent='복사 완료!'; setTimeout(()=>btn.textContent='전체 복사 ↗',1500); });
+}
+function copyTags(id,btn){
+  navigator.clipboard.writeText(COMMON_TAGS.join(' ')).then(()=>{ btn.textContent='복사 완료!'; setTimeout(()=>btn.textContent='공통 태그 복사 ↗',1500); });
+}
+
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav>.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+function swT(id,btn){
+  ['p-ta','p-tb','p-tc','p-td'].forEach(p=>{ const el=document.getElementById(p); if(el) el.classList.remove('on'); });
+  btn.closest('.nav').querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
